@@ -28,7 +28,8 @@ Every script is standalone and self-contained. All of them share the same CLI co
 |------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
 | [Framework](#-framework)                 | `heel.py`, `installer.py`                                                                                                            |
 | [Google Workspace](#-google-workspace)   | `gcal.py`, `gcontacts.py`, `gmail.py`, `gtasks.py`                                                                                   |
-| [Format Conversion](#-format-conversion) | `conv-ics.py`, `conv-sql.py`                                                                                                         |
+| [Format Conversion](#-format-conversion) | `conv-ics.py`, `conv-sql.py`, `conv-utf8.py`                                                                                           |
+| [Assets](#-assets)                       | `optimize-svg.py`                                                                                                                    |
 | [Markdown](#-markdown)                   | `md-category-tags.py`, `md-convert-setext-to-atx.py`, `md-front-matter.py`, `md-join.py`, `md-rename.py`, `md-split.py`, `md-toc.py` |
 | [History](#-history)                     | `bookmarks.py`, `history-backlog.py`, `history-chrome.py`, `history-opencode.py`, `history-terminal.py`, `history-zeroclaw.py`       |
 | [Productivity](#-productivity)           | `calendar_generator.py`, `jira-rest.py`, `models.py`, `moments.py`, `ovhcloud.py`, `semantic_versioning.py`                          |
@@ -79,10 +80,24 @@ python3 gtasks.py --list Personal --due --md
 |-------------------|---------------------------------------------------------|--------------------------------|
 | `conv-ics.py`     | Convert iCalendar (`.ics`) to/from CSV or TSV           | [docs](./docs/conv-ics.md)     |
 | `conv-sql.py`     | Convert SQL `INSERT` statements to CSV                  | [docs](./docs/conv-sql.md)     |
+| `conv-utf8.py`     | Convert Windows-1252 and other legacy encodings to UTF-8 | [docs](./docs/conv-utf8.md)    |
 
 ```bash
 python3 conv-ics.py calendar.ics --output calendar.csv
 python3 conv-sql.py dump.sql --output dump.csv
+python3 conv-utf8.py ./notes --recursive --backup
+```
+
+### 🎨 Assets
+
+|        Tool       |                            Description                            |               Docs                |
+|-------------------|-------------------------------------------------------------------|-----------------------------------|
+| `optimize-svg.py` | Minify SVG files: drop unused ids/classes, editor data, and bloat | [docs](./docs/optimize-svg.md)    |
+
+```bash
+python3 optimize-svg.py ./icons --recursive
+python3 optimize-svg.py ./icons --recursive --output ./dist --precision 2
+python3 optimize-svg.py logo.svg --dry-run -v
 ```
 
 ### 📝 Markdown
