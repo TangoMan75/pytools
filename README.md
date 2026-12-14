@@ -30,9 +30,9 @@ Every script is standalone and self-contained. All of them share the same CLI co
 | [Google Workspace](#-google-workspace)   | `gcal.py`, `gcontacts.py`, `gmail.py`, `gtasks.py`                                                                                   |
 | [Format Conversion](#-format-conversion) | `conv-ics.py`, `conv-sql.py`, `conv-utf8.py`                                                                                           |
 | [Assets](#-assets)                       | `optimize-svg.py`                                                                                                                    |
-| [Markdown](#-markdown)                   | `md-category-tags.py`, `md-convert-setext-to-atx.py`, `md-front-matter.py`, `md-join.py`, `md-rename.py`, `md-split.py`, `md-toc.py` |
+| [Markdown](#-markdown)                   | `md-category-tags.py`, `md-convert-setext-to-atx.py`, `md-front-matter.py`, `md-join.py`, `md-rename.py`, `md-split.py`, `md-title.py`, `md-toc.py` |
 | [History](#-history)                     | `bookmarks.py`, `history-backlog.py`, `history-chrome.py`, `history-opencode.py`, `history-terminal.py`, `history-zeroclaw.py`       |
-| [Productivity](#-productivity)           | `calendar_generator.py`, `jira-rest.py`, `models.py`, `moments.py`, `ovhcloud.py`, `semantic_versioning.py`                          |
+| [Productivity](#-productivity)           | `backlog.py`, `calendar_generator.py`, `jira-rest.py`, `models.py`, `moments.py`, `ovhcloud.py`, `semantic_versioning.py`            |
 
 ### 🔧 Framework
 
@@ -110,10 +110,12 @@ python3 optimize-svg.py logo.svg --dry-run -v
 | `md-join.py`                  | Concatenate markdown files, stripping front matter        | [docs](./docs/md-join.md)                  |
 | `md-rename.py`                | Rename files from front matter date, title, and author    | [docs](./docs/md-rename.md)                |
 | `md-split.py`                 | Split a document into files at each H2 section            | [docs](./docs/md-split.md)                 |
+| `md-title.py`                | Prepend a Markdown title derived from each file name      | [docs](./docs/md-title.md)                |
 | `md-toc.py`                   | Generate or insert a table of contents                    | [docs](./docs/md-toc.md)                   |
 
 ```bash
 python3 md-front-matter.py ./notes --recursive --author "Jane Doe"
+python3 md-title.py ./notes --recursive --title-case --dry-run
 python3 md-toc.py document.md --insert
 python3 md-rename.py ./posts --recursive --dry-run
 ```
@@ -140,6 +142,7 @@ python3 bookmarks.py --md --start 2026-11-01
 
 |           Tool           |                        Description                        |                  Docs                 |
 |--------------------------|-----------------------------------------------------------|---------------------------------------|
+| `backlog.py`             | Import, list, serve, and export backlog tasks via SQLite | [docs](./docs/backlog.md)             |
 | `calendar_generator.py`  | Generate Google Calendar CSV slots (CLI or `--gui`)       | [docs](./docs/calendar_generator.md)  |
 | `jira-rest.py`           | Fetch and update Jira Cloud tickets via REST              | [docs](./docs/jira-rest.md)           |
 | `models.py`              | Recommend OpenCode models by cost, value, or quality      | [docs](./docs/models.md)              |
@@ -148,6 +151,10 @@ python3 bookmarks.py --md --start 2026-11-01
 | `semantic_versioning.py` | Auto-increment semver numbers in text files               | [docs](./docs/semantic_versioning.md) |
 
 ```bash
+python3 backlog.py import ./backlog --recursive
+python3 backlog.py list --task-list Work --order-by position --direction desc --md
+python3 backlog.py serve --port 8000
+python3 backlog.py export ./exported-tasks
 python3 calendar_generator.py --start 2026-12-01 --end 2026-12-31
 python3 jira-rest.py read PROJ-123
 python3 models.py --value --limit 15
@@ -214,7 +221,7 @@ CLI Arguments:
 ------------------------------
 
 1. Python 3.10+
-2. `PyYAML` for `md-front-matter.py`, `md-rename.py`, and `md-split.py` (`pip install -r requirements.txt`)
+2. `PyYAML` for `md-front-matter.py`, `md-rename.py`, and `md-split.py`, and `Flask` for `backlog.py` (`pip install -r requirements.txt`)
 3. [`gws`](https://github.com/googleworkspace/cli) for `gcal.py`, `gcontacts.py`, `gmail.py`, and `gtasks.py`
 4. Optional `tkinter` + `tkcalendar` for `calendar_generator.py --gui`
 5. Network access for `models.py` and `ovhcloud.py`
